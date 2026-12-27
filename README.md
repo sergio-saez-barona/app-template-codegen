@@ -23,7 +23,8 @@ The commands are classes in `app/Commands`, registered in `config/console.php`. 
 
 * `generate [-o <dir>] <file>` loads the file and writes, for each task list, a PHP class `<Name>Tasks` (for example
   `ShoppingTasks.php`: the constants `Titles` and `Pending` and the static method `pending()`) and a Markdown checklist
-  `<name>.md`, in the directory `<dir>` (`generated` by default). It prints the paths of the written files.
+  `<name>.md`, in the directory `<dir>` (`generated` by default). It prints the paths of the written files. As in all the commands of app-support, the options go before the
+  arguments.
 ## The task language
 
 A file has task lists. Each list has a name and tasks; a task has a title and, optionally, a priority (`low`, `normal`,
