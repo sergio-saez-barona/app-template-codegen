@@ -1,6 +1,6 @@
 <?php
 /**
- * This file is part of ssaezba/codegen-app-template.
+ * This file is part of ssaezba/app-template-codegen.
  *
  * @author Sergio Sáez <ssaezba@upv.edu.es>
  * @copyright 2026 Sergio Sáez

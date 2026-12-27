@@ -1,8 +1,8 @@
 # Notes for the author of the template
 
-This is the code generation layer. It extends `ssaezba/cli-app-template`, `ssaezba/model-app-template` and
-`ssaezba/dsl-app-template` (`extra.app-template.layers`, in that order) and the `setup.php` of the cli template does the work
-(`@php vendor/ssaezba/cli-app-template/setup.php`); see the notes in its `.template/README.md`.
+This is the code generation layer. It extends `ssaezba/app-template-cli`, `ssaezba/app-template-model` and
+`ssaezba/app-template-dsl` (`extra.app-template.layers`, in that order) and the `setup.php` of the cli template does the work
+(`@php vendor/ssaezba/app-template-cli/setup.php`); see the notes in its `.template/README.md`.
 This directory is removed by `setup.php`.
 
 * Own files win: `composer.json`, `config/app.php` (complete: the `'info'` block plus the php-fast-code providers),
@@ -17,7 +17,7 @@ This directory is removed by `setup.php`.
   temporary directory.
 * The generated PHP class has no file header comment; `php-file-header` skips the output directory only because it is
   not in the project. Do not commit generated output.
-* Do not commit path repositories in `composer.json`. For development use `tools/dev-install.sh codegen-app-template`;
+* Do not commit path repositories in `composer.json`. For development use `tools/dev-install.sh app-template-codegen`;
   it copies the files of the lower layers into the checkout and excludes them from git. The lower layer wins there:
-  copy `model/tasks.cdml`, `Makefile`, `src/Model/*` and `tests/Model/OperationsTest.php` from `dsl-app-template`
+  copy `spec/model/tasks.cdml`, `Makefile`, `src/Model/*` and `tests/Model/OperationsTest.php` from `app-template-dsl`
   over the model ones before running `make`, and make sure `.git/info/exclude` does not list your own files.
