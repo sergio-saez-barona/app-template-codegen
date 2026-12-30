@@ -13,6 +13,7 @@ use MyApp\Generator\TasksGenerator;
 use MyApp\Input\TaskLoader;
 use Ssaezba\AppSupport\Console\Argument;
 use Ssaezba\AppSupport\Console\Command;
+use Ssaezba\ParserSupport\ParseError;
 
 class GenerateCommand extends Command
 {
@@ -38,7 +39,12 @@ class GenerateCommand extends Command
 
     public function execute(): void
     {
-        $board = (new TaskLoader())->load($this->getActualArguments()[0]);
+        try {
+            $board = (new TaskLoader())->load($this->getActualArguments()[0]);
+        } catch (ParseError $error) {
+            fwrite(STDERR, $error->getMessage() . "\n");
+            exit(1);
+        }
         $files = (new TasksGenerator())->generate($board, $this->config->get("output"));
         foreach ($files as $file) {
             echo "$file\n";
