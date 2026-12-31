@@ -13,7 +13,7 @@ return [
         // Name
         'name' => 'my-app',
         // Version
-        'version' => '0.2.2',
+        'version' => '0.3.0',
         // Date
         'date' => '2026-12-31',
         // Short description
@@ -59,5 +59,6 @@ return [
         \Ssaezba\PhpFastCode\Contracts\CodeInterface::class => \Ssaezba\PhpFastCode\CodeManager::class,
         "code.c" => \Ssaezba\PhpFastCode\C\CLangSupport::class,
         "code.php" => \Ssaezba\PhpFastCode\Php\PhpLangSupport::class,
+        "code.cpp" => \Ssaezba\PhpFastCode\Cpp\CppLangSupport::class,
     ],
 ];

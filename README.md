@@ -58,7 +58,9 @@ Hand-written code:
 with `ssaezba/php-fast-code`: `Code::setCurrentLanguage("php")`, `Buffer::setTabSize(4)`, a directory created with
 `CodeFactory::create("directory", $dir)`, and in it a file (`addFile`), a class (`addClass`), constants (`addConst`)
 and a method (`addMethod`, `addText`); `$directory->dump()` writes them. The Markdown files are plain text. The
-service providers of php-fast-code (`CodeInterface`, `code.c`, `code.php`) are in `config/app.php`.
+service providers of php-fast-code (`CodeInterface`, `code.c`, `code.php` and `code.cpp`) are in `config/app.php`;
+`Code::setCurrentLanguage("c++")` selects C++ (`hfile`, `cfile`, `namespace`, `class`, `method`...; see
+`tests/Generator/CodeLanguagesTest.php`) and the other languages of php-fast-code are registered the same way.
 
 php-fast-code changes the working directory while it writes, so the generator makes the output path absolute first.
 Its language supports register themselves when the facade is first used and fail if they are registered twice;
@@ -74,9 +76,11 @@ extending `Input::ParserNode` (from `parser-support.cdml`), which adds the locat
 messages. Everything generated is committed:
 
 ```
-make           # model and parser
-make model     # src/Model with cdt-datamodel-tool, merged with cdt-merge-php
-make parser    # src/Parser with cdt-grammar-gen
+make                 # model and parser of every language
+make model           # src/Model with cdt-datamodel-tool, merged with cdt-merge-php
+make parser          # src/Parser with cdt-grammar-gen
+make model-tasks     # only the model of the language "tasks"
+make parser-tasks    # only its parser
 make clean
 ```
 
@@ -85,6 +89,15 @@ Edit `spec/model/tasks.cdml` or `spec/grammar/tasks.ebnf`, run `make` and commit
 The operations declared in the model (`countPending()`, `isUrgent()`) are written by hand in
 `src/Model/TaskListOperations.php` and `src/Model/TaskOperations.php`; `make` keeps them. Running `make` twice
 changes nothing.
+
+**Several languages.** A language of the project is a pair `spec/model/<name>.cdml` and `spec/grammar/<name>.ebnf`, with
+its own pair of targets in the `Makefile` (`model-<name>` and `parser-<name>`) and its own directories. This
+project has one, `tasks` (`src/Model`, `src/Parser`). To add another one (for instance `schema`), copy the two targets of
+`tasks`, change the names and use `src/Model/Schema` and `src/Parser/Schema` (packages `MyApp.Model.Schema`, namespace
+`MyApp\Parser\Schema`), and add the two targets to `MODELS` and `PARSERS` (the comment at the top of the `Makefile`
+shows it). The parser targets remove only their own directory, and `cdt-merge-php` only looks at the files of the
+directory it merges, so the languages do not touch each other. Each language needs its own scanner, parser subclass and
+loader in `src/Input`, and a command in `app/Commands` registered in `config/console.php`.
 
 ## Tests
 
