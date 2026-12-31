@@ -13,7 +13,7 @@ return [
         // Name
         'name' => 'my-app',
         // Version
-        'version' => '0.3.0',
+        'version' => '0.4.0',
         // Date
         'date' => '2026-12-31',
         // Short description
