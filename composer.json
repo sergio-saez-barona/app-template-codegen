@@ -3,7 +3,7 @@
   "description": "Template of a command line application with a data model, a DSL parser and code generation, built with ssaezba/app-support, ssaezba/datamodel-core, ssaezba/parser-support and ssaezba/php-fast-code",
   "type": "project",
   "license": "MIT",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "authors": [
     {
       "name": "Sergio Sáez",
@@ -26,7 +26,7 @@
   "require-dev": {
     "phpunit/phpunit": "^13.4",
     "ssaezba/datamodel-tool": "^0.4",
-    "ssaezba/grammar-gen": "^0.7"
+    "ssaezba/grammar-gen": "^0.8"
   },
   "autoload": {
     "psr-4": {

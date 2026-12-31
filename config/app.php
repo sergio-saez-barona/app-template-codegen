@@ -13,9 +13,9 @@ return [
         // Name
         'name' => 'my-app',
         // Version
-        'version' => '0.2.1',
+        'version' => '0.2.2',
         // Date
-        'date' => '2026-12-30',
+        'date' => '2026-12-31',
         // Short description
         'brief' => 'A command line application built with ssaezba/app-support.',
         // List authors
